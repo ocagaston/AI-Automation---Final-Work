@@ -189,7 +189,7 @@ Si bien requiere asumir responsabilidades adicionales de mantenimiento, actualiz
 ### Actualizacion de DB para RAG
 Flujo de actualizacion de DB con consultas frecuentes, esta automatizacion se ejecuta cuando el archivo es actualizado en Google Drive.
 
-![UML](Capturas/UML - Actualizacion de DB para RAG.png)
+![UML]("Capturas/UML%20-%20Actualizacion%20de%20DB%20para%20RAG.png")
 
 
 ### Agente Telegram + RAG + respuesta
