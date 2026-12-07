@@ -2,15 +2,6 @@
 
 Proyecto final del curso de automatización con n8n. **Autor:** Eduardo Gaston Ocaña.
 
-<!-- editar esta seccion | desde aca -->
-<!-- | Archivo | Contenido |
-|---|---|
-| `workflow-agente-rag.json` | Flujo de n8n exportado, sin credenciales |
-| `data/conocimiento.json` | Base de conocimiento; cada push a este archivo la reindexa |
-| `sql/supabase.sql` | Tabla `documents` y función `match_documents` |
-| `capturas/` | Canvas y ejecuciones exitosas | -->
-<!-- editar esta seccion | hastas aca -->
-
 
 ---
 
@@ -189,7 +180,7 @@ Si bien requiere asumir responsabilidades adicionales de mantenimiento, actualiz
 ### Actualizacion de DB para RAG
 Flujo de actualizacion de DB con consultas frecuentes, esta automatizacion se ejecuta cuando el archivo es actualizado en Google Drive.
 
-![UML]("Capturas/UML%20-%20Actualizacion%20de%20DB%20para%20RAG.png")
+![UML](Capturas/UML%20-%20Actualizacion%20de%20DB%20para%20RAG.png)
 
 
 ### Agente Telegram + RAG + respuesta
