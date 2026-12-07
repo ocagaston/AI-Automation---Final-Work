@@ -179,20 +179,20 @@ Si bien requiere asumir responsabilidades adicionales de mantenimiento, actualiz
 ### Actualizacion de DB para RAG
 Flujo de actualizacion de DB con consultas frecuentes, esta automatizacion se ejecuta cuando el archivo es actualizado en Google Drive.
 
-![UML](Capturas/UML%20-%20Actualizacion%20de%20DB%20para%20RAG.png)
+![UML](Capturas/UML/UML%20-%20Actualizacion%20de%20DB%20para%20RAG.png)
 
 
 ### Agente Telegram + RAG + respuesta
 Flujo de agente de Telegram, involucra un agente de IA, lectura de datos de supabase, interpreta y responde.
 
-![UML](Capturas/UML%20-%20Agente%20Telegram.png)
+![UML](Capturas/UML/UML%20-%20Agente%20Telegram.png)
 
 
 
 ### Error Handler
 Flujo de captura de errores, se ejecuta cuando surge un error en un flujo configurado.
 
-![UML](Capturas/UML%20-%20Error%20Handler)
+![UML](Capturas/UML/UML%20-%20Error%20Handler.png)
 
 
 
@@ -216,7 +216,7 @@ Se diseño un flujo en especifico para capturar cualquier error asociado a este 
 
 
 Configuracion en Flujo
-![UML](Capturas/Error%20Handler%20(Config).png)
+![Config](Capturas/Extras/Error%20Handler%20(Config).png)
 
 
 
