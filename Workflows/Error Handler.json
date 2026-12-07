@@ -1,0 +1,96 @@
+{
+  "name": "Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -48
+      ],
+      "id": "0a17556a-e317-40da-b280-affa04ca8f2c",
+      "name": "Error Trigger",
+      "notesInFlow": true,
+      "notes": "Se ejecuta cuando un flujo falla."
+    },
+    {
+      "parameters": {
+        "jsCode": "const e=$json.execution??$json;\nconst w=$json.workflow??$json;\nreturn [{json:{\n  workflow_name:String(w.name),\n  execution_id:String(e.id??'N/D'),\n  last_node:String(e.lastNodeExecuted??'N/D'),\n  error_message:String(e.error?.message??e.error??'Error no especificado'),\n  error_stack:String(e.error?.stack??'').slice(0,4000),\n  timestamp:new Date().toISOString()\n}}];"
+      },
+      "id": "828025ce-5b98-4f28-ae1e-79e2a4ffc771",
+      "name": "Formatear Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        -48
+      ],
+      "notesInFlow": true,
+      "notes": "Resume datos de error para enviar el mail"
+    },
+    {
+      "parameters": {
+        "sendTo": "ocagaston@gmail.com",
+        "subject": "=Error en Workflow - \"{{ $json.workflow_name }}\"",
+        "message": "=<p>Alerta de error en el Workflow - {{ $json.workflow_name }}</p>\n<p>Execution_Id: {{ $json.execution_id }}</p>\n<p>Last_node: {{ $json.last_node }}</p>\n<p>Message_Error: {{ $json.error_message }}</p>\n<p>Error_Stack_Trace: {{ $json.error_stack }}</p>\n<p>Timestamp_Error: {{ $json.timestamp }}</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        -48
+      ],
+      "id": "e365f06e-e792-46c5-a9eb-549b217a906c",
+      "name": "Enviar Alerta",
+      "webhookId": "3fb3ea2f-8f68-45b8-b19c-c9c7bfa9dc42",
+      "notesInFlow": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l46XneD5OfkHFtRY",
+          "name": "Gmail account"
+        }
+      },
+      "notes": "Envia el mail a un analista"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Formatear Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear Error": {
+      "main": [
+        [
+          {
+            "node": "Enviar Alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a39747d6-0c9b-4980-b261-2cd7d120923e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f414ce80e0d19bcdb9470733c925c9f5b466a54caa1be960d16d47b036ea4267"
+  },
+  "nodeGroups": [],
+  "id": "gljyhvoAtvIcnB3x",
+  "tags": []
+}
