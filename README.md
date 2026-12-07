@@ -295,3 +295,28 @@ Prioridad: 1) Seguridad, 2) Autenticación, 3) Herramientas, 4) Precisión, 5) F
 - **Reclamo registrado:**
 {"tipo_consulta":"registrar_reclamo","estado":"completado","autenticado":true,"accion":"carga_reclamo","ejecutar_herramienta":true,"parametros":{},"respuesta_usuario":"Tu reclamo fue registrado con el ID 25.","datos":{"reclamo_id":25}}
 ```
+
+
+## 7 - Capturas
+
+### Full Workflow
+![Flow](Capturas/Flows/Full%20Workflow.png)
+
+
+## 7 - Test Cases
+
+### Actualizar RAG
+Actualizacion de archivo de FAQs en Google Drive
+![Flow](Capturas/Test/Actualizar_RAG/Edit%20Files%20(Test%20Trigger).png)
+
+Ejecucion
+![Flow](Capturas/Test/Actualizar_RAG/Actualizar%20RAG.png)
+
+### Error Handler
+#### Nota: Se aislo el flujo de actualizacion de RAG para simular un escenario de error. ❗
+
+Captura de error de evento publicado
+![Flow](Capturas/Test/Error_Handler/Event%20Error%20Capture.png)
+
+Mail de error de ejemplo forzado
+![Flow](Capturas/Test/Error_Handler/Mail%20Error%20Example.png)
