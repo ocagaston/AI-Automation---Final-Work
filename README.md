@@ -304,7 +304,9 @@ Prioridad: 1) Seguridad, 2) Autenticación, 3) Herramientas, 4) Precisión, 5) F
 ![Flow](Capturas/Flows/Full%20Workflow.png)
 
 
-## 7 - Test Cases
+## 8 - Test Cases
+
+
 
 ### Actualizar RAG
 Actualizacion de archivo de FAQs en Google Drive
@@ -312,6 +314,7 @@ Actualizacion de archivo de FAQs en Google Drive
 
 Ejecucion
 ![Flow](Capturas/Test/Actualizar_RAG/Actualizar%20RAG.png)
+
 
 ### Error Handler
 #### Nota: Se aislo el flujo de actualizacion de RAG para simular un escenario de error. ❗
