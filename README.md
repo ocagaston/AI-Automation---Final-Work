@@ -208,6 +208,11 @@ Flujo de agente de Telegram, involucra un agente de IA, lectura de datos de supa
 Se diseño un flujo en especifico para capturar cualquier error asociado a este que dispara un alerta via Email a un analista con el detalle del error. (Ver detalle en el flujo con el nombre "**Error Handler**")
 
 
+Configuracion en Flujo
+![UML](Capturas/Error%20Handler%20(Config).png)
+
+
+
 
 ### **Logica de reintento por errores "Retry On Fail":** 
 Se añadio un reintento de ejeucion en los nodos de Telegram y el Agente de IA para evitar errores por time out.
