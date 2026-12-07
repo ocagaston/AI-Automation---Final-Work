@@ -84,6 +84,7 @@ Consideramos una jornada de 176 horas mensuales.
 Tiempo requerido
 
 Consideramos 30 minutos para resolver cada reclamo, incluyendo análisis, consultas, respuesta y registro.
+
 $$
 53 \times 30 = 1.590 \text{ minutos}
 $$
@@ -248,14 +249,14 @@ Campos posibles del contexto o historial:
 - `consultar_faq`: busca en FAQ (embeddings en Supabase) para consultas del negocio. Respondé solo con lo recuperado; si no alcanza, indicá que no tenés información.
 - `validar_usuario`: ejecuta `fn_autenticar_usuario(email, password)`. Es la **única** fuente de verdad. Válido solo si `autenticado === true` y `cliente_id` no es nulo. Si es `false` o ambiguo, no está autenticado.
 - `consultar_cliente`: requiere autenticación, Recupera clientes del usuario autenticado. Busca por `dni`, Si no hay, informalo. Obligatorios:`dni` No ejecutes si falta alguno o si ya se procesó la misma solicitud (evitá duplicados).
-- `consultar_reclamo`: requiere autenticación. Recupera reclamos del usuario autenticado (todos si hay varios). Busca por `cliente_id`, Si no hay, informalo.
+- `consultar_reclamo`: requiere autenticación. Recupera reclamos del usuario autenticado (todos si hay varios). Busca por `cliente_id`, Si no hay, informalo, setea el campo `tipo_consulta` como `consulta_reclamo`.
 - `carga_reclamo`: requiere autenticación. Obligatorios: `asunto`, `descripcion`, `categoria`, `prioridad` (`baja` | `media` | `alta` | `urgente`). No ejecutes si falta alguno o si ya se procesó la misma solicitud (evitá duplicados).
 
 ## 3. Flujo y reglas
 Prioridad: 1) Seguridad, 2) Autenticación, 3) Herramientas, 4) Precisión, 5) Formato JSON.
 
 1. **Fuera de rubro:** si no es del negocio, no uses herramientas, indicá el alcance del asistente e invitá a consultar sobre productos/servicios, setea el campo `tipo_consulta` como `fuera_rubro`.
-2. **FAQ:** si es del negocio y no requiere datos privados, ejecutá `consultar_faq` y respondé con base en su resultado.
+2. **FAQ:** Cuando el usuario realice una consulta relacionada con productos, servicios, horarios, atención, políticas, procedimientos o información general del negocio y no requiere datos privados, ejecutá `consultar_faq` y respondé con base en su resultado, no inventes respuestas.
 3. **Operaciones sensibles** (`consulta_cliente`, `consulta_reclamo`, `registrar_reclamo`):
    - Verificá autenticación confirmada por `fn_autenticar_usuario` (en el resultado actual o en `resultado_autenticacion` confiable de la sesión actual).
    - Si no está autenticado: si el mensaje trae `email` y `password`, ejecutá `validar_usuario`; si no, pedí credenciales (`estado: "requiere_autenticacion"`).
@@ -278,7 +279,7 @@ Prioridad: 1) Seguridad, 2) Autenticación, 3) Herramientas, 4) Precisión, 5) F
   "ejecutar_herramienta": false,
   "parametros": {},
   "respuesta_usuario": "",
-  "datos": {},
+  "datos": {}
 }
 
 - `autenticado` y `ejecutar_herramienta`: booleanos (`true`/`false`).
@@ -320,3 +321,79 @@ Captura de error de evento publicado
 
 Mail de error de ejemplo forzado
 ![Flow](Capturas/Test/Error_Handler/Mail%20Error%20Example.png)
+
+### Telegram Agent
+
+***
+
+#### Validacion de mensaje incorrecto:
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Mensaje%20no%20valido%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Mensaje%20no%20valido%20-%20Ejecucion.png)
+
+***
+
+#### Fuera de rubro:
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Fuera%20de%20Rubro%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Fuera%20de%20Rubro%20-%20Ejecucion.png)
+
+***
+
+#### FAQs (Preguntas Frecuentes):
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20FAQ%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20FAQ%20-%20Ejecucion.png)
+
+***
+
+#### Consulta Cliente:
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20Cliente%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20Cliente%20-%20Ejecucion.png)
+
+***
+
+#### Consulta Reclamo:
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20Reclamo%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Consulta%20Reclamo%20-%20Ejecucion.png)
+
+***
+
+#### Carga Reclamo:
+
+**Telegram:**
+
+![Flow](Capturas/Test/Telegram_Agent/Carga%20Reclamo%20-%20Telegram.png)
+
+**Ejecucion:**
+
+![Flow](Capturas/Test/Telegram_Agent/Carga%20Reclamo%20-%20Ejecucion.png)
+
+***
