@@ -189,6 +189,13 @@ Flujo de agente de Telegram, involucra un agente de IA, lectura de datos de supa
 
 
 
+### Error Handler
+Flujo de captura de errores, se ejecuta cuando surge un error en un flujo configurado.
+
+![UML](Capturas/UML%20-%20Error%20Handler)
+
+
+
 
 ## 5 - Manejo de Errores 
 
