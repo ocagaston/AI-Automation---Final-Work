@@ -184,10 +184,10 @@ Flujo de actualizacion de DB con consultas frecuentes, esta automatizacion se ej
 
 
 ### Agente Telegram + RAG + respuesta
-Flujo de agente de Telegram, involucra un agente de IA
+Flujo de agente de Telegram, involucra un agente de IA, lectura de datos de supabase, interpreta y responde.
+
+![UML](Capturas/UML%20-%20Agente%20Telegram.png)
 
 
 
-
-**Entrada 2: GitHub (API con token).** GitHub Trigger con evento push → IF que revisa si el push modificó `data/conocimiento.json` → descarga del archivo por la API → decodificación y validación de cada documento → Data Loader, Splitter y Gemini Embeddings → **Supabase insert**.
 
